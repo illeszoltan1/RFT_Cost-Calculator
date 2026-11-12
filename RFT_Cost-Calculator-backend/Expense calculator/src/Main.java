@@ -97,15 +97,21 @@ public class Main {
         // A gomb megjeleniti a megadott adatokat a tablazatban.
         // A koltsegszamitas kesobb kerul a programba.
         hozzaadas.addActionListener(e -> {
-            modell.addRow(new Object[]{
-                    indulasiHely.getText(),
-                    erkezesiHely.getText(),
-                    datum.getText(),
-                    kozlekedes.getSelectedItem(),
-                    tavolsag.getText(),
-                    koltseg.getText()
-            });
+            // 1. Szövegek KINYERÉSE a grafikus mezőkből (.getText() használatával!)
+            String indulas = indulasiHely.getText();
+            String erkezes = erkezesiHely.getText();
+            String dat = datum.getText();
+            String mod = kozlekedes.getSelectedItem().toString();
+            String tav = tavolsag.getText();
+            String kolts = koltseg.getText();
 
+            // 2. Hozzáadás a grafikus táblázathoz (Zoli része)
+            modell.addRow(new Object[]{indulas, erkezes, dat, mod, tav, kolts});
+
+            // 3. Mentés a CSV fájlba
+            AdatKezelo.mentesCSVbe(indulas, erkezes, dat, mod, tav, kolts);
+
+            // 4. Beviteli mezők kiürítése
             indulasiHely.setText("");
             erkezesiHely.setText("");
             datum.setText("");
