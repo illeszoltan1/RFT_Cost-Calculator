@@ -76,6 +76,9 @@ public class Main {
         };
 
         DefaultTableModel modell = new DefaultTableModel(oszlopok, 0);
+        for (String[] utazas : AdatKezelo.beolvasCSVbol()) {
+            modell.addRow(utazas);
+        }
         JTable tabla = new JTable(modell);
         tabla.setRowHeight(25);
         tabla.getTableHeader().setFont(new Font("Arial", Font.BOLD, 12));
