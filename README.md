@@ -8,3 +8,22 @@ A programot a csapattagok (Zoli, Krisztina, Pisti) használják a napi egyetemi 
 
 ## Jelenlegi állapot
 1. hét: Projekt inicializálása, kezdeti backlog és csapatszabályok rögzítése.
+
+## Futtatás és fejlesztői környezet
+
+### 1. Adatbázis környezet indítása (Docker Compose)
+A helyi környezeti változók beállításához másold le a sablonfájlt `.env` néven, majd indítsd el a konténereket:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+* **phpMyAdmin webes felület:** `http://localhost:8081`
+* **Leállítás:** `docker compose down`
+
+### 2. Egységtesztek (Unit tesztek) futtatása
+A számítási logika (`KoltsegKalkulator`) JUnit 5 alapú egységtesztjei a `KoltsegKalkulatorTest.java` osztályban találhatók. IntelliJ IDEA környezetben az osztály neve melletti zöld futtatás (**Run**) ikonnal indíthatók.
+
+### 3. Tervezési dokumentáció
+Az architektúra döntési rekord (ADR) és az UML diagramok (`.drawio` és `.png` formátumban) a `docs/architecture/` mappában érhetők el.
