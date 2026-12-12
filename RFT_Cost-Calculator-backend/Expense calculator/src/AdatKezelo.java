@@ -4,11 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AdatKezelo {
-    private static final String FAJLNEV = "utazasok.csv";
+    private static String fajlnev = "utazasok.csv";
 
+    // Teszteléshez átállítható a fájlnév
+    public static void setFajlnev(String ujFajlnev) {
+        fajlnev = ujFajlnev;
+    }
 
-    public static void mentesCSVbe(String indulas, String erkezes, String datum, String mod, String tavolsag, String koltseg) {
-        try (PrintWriter pw = new PrintWriter(new OutputStreamWriter(new FileOutputStream(FAJLNEV, true), StandardCharsets.UTF_8))) {
+    // Zoli Main.java-ja pontosan ezt a metódust hívja!
+    public static void mentesFajlba(String indulas, String erkezes, String datum, String mod, String tavolsag, String koltseg) {
+        try (PrintWriter pw = new PrintWriter(new OutputStreamWriter(new FileOutputStream(fajlnev, true), StandardCharsets.UTF_8))) {
             String sor = indulas + ";" + erkezes + ";" + datum + ";" + mod + ";" + tavolsag + ";" + koltseg;
             pw.println(sor);
         } catch (IOException e) {
@@ -16,11 +21,10 @@ public class AdatKezelo {
         }
     }
 
-
-    public static List<String[]> beolvasCSVbol() {
+    // Zoli Main.java-ja pontosan ezt a metódust hívja!
+    public static List<String[]> betoltesFajlbol() {
         List<String[]> utazasok = new ArrayList<>();
-        File fajl = new File(FAJLNEV);
-
+        File fajl = new File(fajlnev);
 
         if (!fajl.exists()) {
             return utazasok;
@@ -30,7 +34,6 @@ public class AdatKezelo {
             String sor;
             while ((sor = br.readLine()) != null) {
                 if (!sor.trim().isEmpty()) {
-                    // Szétdaraboljuk a sort a pontosvesszők mentén
                     String[] adatok = sor.split(";");
                     if (adatok.length == 6) {
                         utazasok.add(adatok);
