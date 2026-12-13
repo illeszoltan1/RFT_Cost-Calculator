@@ -1,59 +1,80 @@
-Utazási költségkalkulátor
+# Utazási költségkalkulátor
 
 Java Swing alapú asztali alkalmazás utazások költségének kiszámítására, rögzítésére és CSV-fájlban történő tárolására.
-Követelmények
 
-    Java Development Kit (JDK) 8 vagy újabb.
-    IntelliJ IDEA vagy más Java-fejlesztőkörnyezet.
-    A JUnit 5 könyvtár a tesztek futtatásához.
+## Követelmények
+
+- Java Development Kit (JDK) 21.
+- IntelliJ IDEA vagy más Java-fejlesztőkörnyezet.
+- JUnit 5 könyvtár a tesztek futtatásához.
 
 A projekt jelenlegi változata nem tartalmaz Maven- vagy Gradle-konfigurációt; a forrásfájlok közvetlenül megnyithatók IntelliJ IDEA-ban.
-Projekt felépítése
 
-A Java-források az RFT_Cost-Calculator-backend/Expense calculator/src/ mappában találhatók:
+## Projekt felépítése
 
-    Main.java – a Swing grafikus felület és az eseménykezelés.
-    KoltsegKalkulator.java – az utazási költségek kiszámítása és összesítése.
-    AdatKezelo.java – CSV-adatok mentése és betöltése.
-    KoltsegKalkulatorTest.java – JUnit 5 egységtesztek.
+A Java-források az `RFT_Cost-Calculator-backend/Expense calculator/src/` mappában találhatók:
 
-Futtatás IntelliJ IDEA-ban
+- `Main.java` – a Swing grafikus felület és az eseménykezelés.
+- `KoltsegKalkulator.java` – az utazási költségek kiszámítása és összesítése.
+- `AdatKezelo.java` – CSV-adatok mentése és betöltése.
+- `KoltsegKalkulatorTest.java` – a költségkalkulátor egységtesztjei.
+- `MainTest.java` – a grafikus felülethez kapcsolódó segédmetódusok tesztjei.
 
-    Csomagold ki a projektet egy tetszőleges mappába.
-    Indítsd el az IntelliJ IDEA-t, majd válaszd az Open lehetőséget.
-    Nyisd meg az RFT_Cost-Calculator-backend projektmappát.
-    Ellenőrizd, hogy a projekt egy JDK-t használ (8-as vagy újabb verziót).
-    A projektfában nyisd meg az RFT_Cost-Calculator-backend/Expense calculator/src/Main.java fájlt.
-    Kattints a main metódus melletti zöld indítás ikonra, majd válaszd a Run 'Main.main()' lehetőséget.
-    Megnyílik az Utazási költségkalkulátor ablaka. Induláskor a program megpróbálja betölteni a korábban mentett utazásokat.
+## Futtatás IntelliJ IDEA-ban
 
-Használat
+1. Csomagold ki a projektet egy tetszőleges mappába.
+2. Indítsd el az IntelliJ IDEA-t, majd válaszd az Open lehetőséget.
+3. Nyisd meg az `RFT_Cost-Calculator-backend` projektmappát.
+4. Ellenőrizd, hogy a projekt JDK 21-et használ.
+5. A projektfában nyisd meg az `RFT_Cost-Calculator-backend/Expense calculator/src/Main.java` fájlt.
+6. Kattints a `main` metódus melletti zöld indítás ikonra, majd válaszd a Run lehetőséget.
+7. Megnyílik az Utazási költségkalkulátor ablaka. Induláskor a program megpróbálja betölteni a korábban mentett utazásokat.
 
-    Add meg az indulási helyet és az érkezési helyet.
-    Add meg a dátumot és a távolságot kilométerben.
-    Válaszd ki a közlekedési módot (Autó, Busz vagy Vonat).
-    Kattints az Utazás rögzítése és mentése gombra.
-    A program kiszámítja a költséget, megjeleníti az utazást a táblázatban, és hozzáfűzi az adatokat a CSV-fájlhoz.
-    A Mentett adatok betöltése gombbal újra beolvashatók a mentett utazások.
+## Használat
 
-Költségszámítási szabályok
+1. Add meg az indulási helyet és az érkezési helyet.
+2. Add meg a dátumot és a távolságot kilométerben.
+3. Válaszd ki a közlekedési módot (Autó, Busz vagy Vonat).
+4. Kattints az Utazás rögzítése és mentése gombra.
+5. A program kiszámítja a költséget, megjeleníti az utazást a táblázatban, és hozzáfűzi az adatokat a CSV-fájlhoz.
+6. A Mentett adatok betöltése gombbal újra beolvashatók a mentett utazások.
 
-    Autó: 7 liter / 100 km fogyasztás, 600 Ft/liter benzinár.
-    Busz: 25 Ft/km.
-    Vonat: 20 Ft/km.
+## Költségszámítási szabályok
+
+- Autó: 7 liter / 100 km fogyasztás, 600 Ft/liter benzinár.
+- Busz: 25 Ft/km.
+- Vonat: 20 Ft/km.
 
 A program a kiszámított költséget egész forintra kerekíti.
-Adattárolás
 
-A program az utazásokat az utazasok.csv nevű, UTF-8 kódolású fájlban tárolja. A fájl hat, pontosvesszővel elválasztott mezőt tartalmaz soronként: indulási hely, érkezési hely, dátum, közlekedési mód, távolság és költség.
+## Adattárolás
+
+A program az `utazasok.csv` nevű, UTF-8 kódolású fájlban tárolja az utazásokat. A fájl hat, pontosvesszővel elválasztott mezőt tartalmaz soronként: indulási hely, érkezési hely, dátum, közlekedési mód, távolság és költség.
 
 A fájl relatív elérési úton nyílik meg, ezért a létrehozásának helye a program indításakor beállított munkakönyvtártól függ. Gondoskodj róla, hogy a programnak legyen írási jogosultsága ebben a mappában.
-JUnit 5 tesztek futtatása
 
-    Ellenőrizd, hogy a JUnit 5 (JUnit Jupiter) könyvtár elérhető a projekt tesztosztályának osztályútvonalán.
-    Nyisd meg az Expense calculator/src/KoltsegKalkulatorTest.java fájlt.
-    Kattints az osztály vagy valamelyik @Test metódus melletti zöld indítás ikonra.
-    Válaszd a Run 'KoltsegKalkulatorTest' lehetőséget.
-    A tesztfuttató ablakban ellenőrizd, hogy minden teszt sikeresen lefutott-e.
+## JUnit 5 tesztek futtatása
 
-A tesztosztály négy esetet vizsgál: buszköltség számítása, autóköltség számítása, negatív távolság elutasítása és költségek összesítése.
+Ellenőrizd, hogy a JUnit 5 (JUnit Jupiter) könyvtár elérhető a projekt tesztosztályainak osztályútvonalán.
+
+A tesztek futtatása:
+
+1. Nyisd meg az `Expense calculator/src` mappában található tesztosztályt.
+2. Kattints az osztály vagy valamelyik `@Test` metódus melletti zöld indítás ikonra.
+3. Válaszd a Run lehetőséget.
+4. A tesztfuttató ablakban ellenőrizd, hogy minden teszt sikeresen lefutott-e.
+
+A projekt két tesztosztályt tartalmaz:
+
+**KoltsegKalkulatorTest.java – 4 teszteset:**
+- Buszköltség számítása.
+- Autóköltség számítása.
+- Negatív távolság elutasítása.
+- Költségek összesítése.
+
+**MainTest.java – 3 teszteset:**
+- Üres bemenet ellenőrzése.
+- Helyes bemenet ellenőrzése.
+- Távolság átalakítása.
+
+Összesen 7 JUnit 5 teszteset ellenőrzi a program működését.
