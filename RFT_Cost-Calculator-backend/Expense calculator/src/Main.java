@@ -95,22 +95,47 @@ public class Main {
         alsoPanel.add(osszesKoltseg, BorderLayout.EAST);
 
         // A gomb megjeleniti a megadott adatokat a tablazatban.
-        // A koltsegszamitas kesobb kerul a programba.
-        hozzaadas.addActionListener(e -> {
-            modell.addRow(new Object[]{
-                    indulasiHely.getText(),
-                    erkezesiHely.getText(),
-                    datum.getText(),
-                    kozlekedes.getSelectedItem(),
-                    tavolsag.getText(),
-                    koltseg.getText()
-            });
 
-            indulasiHely.setText("");
-            erkezesiHely.setText("");
-            datum.setText("");
-            tavolsag.setText("");
-            koltseg.setText("");
+        hozzaadas.addActionListener(e -> {
+            try {
+                String mod = (String) kozlekedes.getSelectedItem();
+                String arSzoveg = koltseg.getText().trim();
+                int ar;
+
+                if (arSzoveg.isEmpty()) {
+                    double km = Double.parseDouble(tavolsag.getText().trim());
+                    ar = KoltsegKalkulator.szamol(mod, km);
+                } else {
+                    ar = Integer.parseInt(arSzoveg);
+                    if (ar < 0) {
+                        throw new IllegalArgumentException("A koltseg nem lehet negativ!");
+                    }
+                }
+
+                modell.addRow(new Object[]{
+                        indulasiHely.getText(),
+                        erkezesiHely.getText(),
+                        datum.getText(),
+                        mod,
+                        tavolsag.getText(),
+                        ar
+                });
+
+                int n = modell.getRowCount();
+                int[] arak = new int[n];
+                for (int i = 0; i < n; i++) {
+                    arak[i] = Integer.parseInt(modell.getValueAt(i, 5).toString());
+                }
+                osszesKoltseg.setText("Osszes koltseg: " + KoltsegKalkulator.osszesit(arak) + " Ft");
+
+                indulasiHely.setText("");
+                erkezesiHely.setText("");
+                datum.setText("");
+                tavolsag.setText("");
+                koltseg.setText("");
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(ablak, "Hibas adat: " + ex.getMessage());
+            }
         });
 
         // Panelek osszeallitasa
