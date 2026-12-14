@@ -1,35 +1,53 @@
-
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class KoltsegKalkulatorTest {
+class KoltsegKalkulatorTest {
 
     @Test
-    public void buszKoltsegSzamitas() {
-        int eredmeny = KoltsegKalkulator.szamol("Busz", 30);
+    void autoKoltsegHelyesSzamitasa() {
+        // Arrange
+        String mod = "Auto";
+        double km = 74.0;
 
-        assertEquals(750, eredmeny);
+        // Act
+        int eredmeny = KoltsegKalkulator.szamol(mod, km);
+
+        // Assert
+        assertEquals(3108, eredmeny);
     }
 
     @Test
-    public void autoKoltsegSzamitas() {
-        int eredmeny = KoltsegKalkulator.szamol("Auto", 100);
+    void negativTavolsagEsetenHibatDob() {
+        // Arrange
+        String mod = "Auto";
+        double km = -10.0;
 
-        assertEquals(4200, eredmeny);
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> {
+            KoltsegKalkulator.szamol(mod, km);
+        });
     }
 
     @Test
-    public void negativTavolsagHibatDob() {
-        assertThrows(IllegalArgumentException.class,
-                () -> KoltsegKalkulator.szamol("Busz", -10));
+    void koltsegekOsszesiteseHelyesenMukodik() {
+        // Arrange
+        int[] arak = {1000, 2500, 500};
+
+        // Act
+        int osszeg = KoltsegKalkulator.osszesit(arak);
+
+        // Assert
+        assertEquals(4000, osszeg);
     }
 
     @Test
-    public void koltsegekOsszesitese() {
-        int eredmeny = KoltsegKalkulator.osszesit(
-                new int[]{750, 1000, 500});
+    void negativKoltsegOsszesitesnelHibatDob() {
+        // Arrange
+        int[] arak = {1000, -500, 2000};
 
-        assertEquals(2250, eredmeny);
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> {
+            KoltsegKalkulator.osszesit(arak);
+        });
     }
 }
-
