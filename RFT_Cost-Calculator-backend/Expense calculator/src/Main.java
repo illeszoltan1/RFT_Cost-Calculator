@@ -136,7 +136,7 @@ public class Main {
                         indulas, erkezes, datumErtek, mod, km, szamitottKoltseg
                 });
 
-                AdatKezelo.mentesCSVbe(
+                AdatKezelo.mentesFajlba(
                         indulas,
                         erkezes,
                         datumErtek,
@@ -171,7 +171,7 @@ public class Main {
         });
 
         betoltes.addActionListener(e -> {
-            List<String[]> adatok = AdatKezelo.beolvasCSVbol();
+            List<String[]> adatok = AdatKezelo.betoltesFajlbol();
             modell.setRowCount(0);
 
             for (String[] sor : adatok) {
