@@ -19,6 +19,7 @@ A Java-források az `RFT_Cost-Calculator-backend/Expense calculator/src/` mappá
 - `AdatKezelo.java` – CSV-adatok mentése és betöltése.
 - `KoltsegKalkulatorTest.java` – a költségkalkulátor egységtesztjei.
 - `MainTest.java` – a grafikus felülethez kapcsolódó segédmetódusok tesztjei.
+- `AdatKezeloTest.java` - a CSV fájlkezelés egységtesztjei.
 
 ## Futtatás IntelliJ IDEA-ban
 
@@ -64,17 +65,43 @@ A tesztek futtatása:
 3. Válaszd a Run lehetőséget.
 4. A tesztfuttató ablakban ellenőrizd, hogy minden teszt sikeresen lefutott-e.
 
-A projekt két tesztosztályt tartalmaz:
+A projekt három tesztosztályt tartalmaz:
 
-**KoltsegKalkulatorTest.java – 4 teszteset:**
-- Buszköltség számítása.
-- Autóköltség számítása.
-- Negatív távolság elutasítása.
-- Költségek összesítése.
+**KoltsegKalkulatorTest.java - 4 teszteset:**
+* Autóköltség helyes számítása.
+* Negatív távolság elutasítása.
+* Költségek helyes összesítése.
+* Negatív költség elutasítása összesítésnél.
 
-**MainTest.java – 3 teszteset:**
-- Üres bemenet ellenőrzése.
-- Helyes bemenet ellenőrzése.
-- Távolság átalakítása.
+**MainTest.java - 3 teszteset:**
+* Üres bemenet ellenőrzése.
+* Helyes bemenet ellenőrzése.
+* Távolság átalakítása.
 
-Összesen 7 JUnit 5 teszteset ellenőrzi a program működését.
+**AdatKezeloTest.java - 2 teszteset:**
+* Utazások mentése CSV fájlba és visszatöltése.
+* Üres lista visszaadása nem létező fájl esetén.
+
+Összesen 9 JUnit 5 teszteset ellenőrzi a program működését.
+
+## Opcionális adatbázis-környezet (Docker Compose)
+
+A gyökérkönyvtárban található `compose.yaml` segítségével MySQL 8.4 adatbázis és phpMyAdmin felület is indítható:
+
+1. Környezeti változók másolása: `cp .env.example .env`
+2. Konfiguráció ellenőrzése: `docker compose config`
+3. Konténerek indítása: `docker compose up -d`
+4. Leállítás: `docker compose down`
+
+## Dokumentáció és tervezési anyagok (`docs/`)
+
+* **Követelmények és csapatszabályok:** `docs/requirements.md`, `docs/team-working-agreement.md`
+* **Architektúra és ADR:** `docs/architecture/adr/0001-java-architektura-es-csv-tarolas.md`
+* **Diagramok (`.drawio` és `.png`):** Use Case, Class, Sequence, ERD (`docs/architecture/`), valamint User Flow és Wireframe (`docs/`)
+* **Tervezési leírások:** `docs/uzleti-szabalyok.md`, `docs/interfesz-szerzodes.md`, `docs/felulet-es-folyamat.md`
+
+## Csapattagok és feladatmegosztás
+
+* **Illés Zoltán (`illeszoltan1`):** Swing grafikus felület (`Main.java`), felületi tesztek (`MainTest.java`), User Flow és Wireframe diagramok, felületi leírás.
+* **Bíró Krisztina (`Krisztina4`):** CSV fájlkezelés (`AdatKezelo.java`), fájlkezelési tesztek (`AdatKezeloTest.java`), Use Case és ERD diagramok, üzleti szabályok és interfész-szerződés.
+* **Rózsa István (`rozsai1`):** Költségszámítási logika (`KoltsegKalkulator.java`), számítási tesztek (`KoltsegKalkulatorTest.java`), Docker Compose konfiguráció, ADR, Class és Sequence diagramok.
